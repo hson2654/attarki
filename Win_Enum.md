@@ -48,5 +48,16 @@ analyze the transcript file
 
 `type C:\Users\Public\Transcripts\transcript01.txt`
 
+
 in Ps with credential login another machine
+
+```
+# 1. Convert plaintext password to a secure string (AsPlainText and Force parameters are required)
+$password = ConvertTo-SecureString "YourPlainTextPassword" -AsPlainText -Force
+
+# 2. Create PSCredential object
+$cred = New-Object System.Management.Automation.PSCredential ("Domain\Username", $password)
+
+
 `Enter-PSSession -ComputerName CLIENTWK220 -Credential $cred`
+```
