@@ -16,22 +16,28 @@ netstat -ano
 ```
 
 Applications
+
 `Get-ItemProperty "HKLM:\SOFTWARE\Wow6432Node\Microsoft\Windows\CurrentVersion\Uninstall\*" | select displayname`
 
 `Get-ItemProperty "HKLM:\SOFTWARE\Microsoft\Windows\CurrentVersion\Uninstall\*" | select displayname`
 
 Process
+
 `Get-Process`
 
+
 search for password manager databases
+
 `Get-ChildItem -Path C:\ -Include *.kdbx -File -Recurse -ErrorAction SilentlyContinue`
 
 search for sensitive information in configuration files of XAMPP
+
 `Get-ChildItem -Path C:\xampp -Include *.txt,*.ini -File -Recurse -ErrorAction SilentlyContinue`
 
 `runas /user:backupadmin cmd`
 
 Cmdlet to obtain a list of commands executed in the past of PS
+
 `Get-History`
 
 `(Get-PSReadlineOption).HistorySavePath`
