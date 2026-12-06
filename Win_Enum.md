@@ -41,9 +41,11 @@ Cmdlet to obtain a list of commands executed in the past of PS
 `Get-History`
 
 `(Get-PSReadlineOption).HistorySavePath`
+
 Clear-History does not clear the command history recorded by PSReadline. se **Get-PSReadlineOption** to obtain information from the PSReadline module
 
 analyze the transcript file
+
 `type C:\Users\Public\Transcripts\transcript01.txt`
 
 in Ps with credential login another machine
